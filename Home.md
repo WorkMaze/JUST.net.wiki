@@ -61,4 +61,34 @@ Transformer:-
 Output:-
 
 {
-   "result":{"Open":null,"Close":"OpenDoc()"}}
+   "result":{"Open":null,"Close":"OpenDoc()"}
+}
+
+
+## ifcondition
+
+This condition is used to evaluate and if-else condition.
+
+ifcondition(condition expresson, evaluation expression, true result, false result).
+
+All four of the parameters can be a 'valueof' expressions or constants.
+
+Consider the input:-
+
+{
+  "menu": {
+    "id" : "github",
+    "repository" : "JUST"
+  } 
+}
+
+Transformer:-
+
+{
+  "ifconditiontesttrue": "#ifcondition(#valueof($.menu.id),github,#valueof($.menu.repository),fail)",
+  "ifconditiontestfalse": "#ifcondition(#valueof($.menu.id),xml,#valueof($.menu.repository),fail)"
+}
+
+Output:-
+
+{"ifconditiontesttrue":"JUST","ifconditiontestfalse":"fail"}
